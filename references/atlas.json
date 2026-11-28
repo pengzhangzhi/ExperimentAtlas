@@ -1,0 +1,4 @@
+{"site": "https://pengzhangzhi.github.io/ExperimentAtlas", "unit_plural": "experiments",
+ "facets": ["pattern", "family", "claim_type", "controls", "evidence_form", "role", "venue"],
+ "search_fields": ["title", "name", "question", "design", "falsifier", "own", "varies", "measures"],
+ "line": "{id} | {venue} | {pattern} | tests: {claim_type} | controls: {controls}\n    Q: {question}\n    design: {design}"}

@@ -1,0 +1,17 @@
+# ExperimentAtlas
+
+> How accepted ICLR, ICML and NeurIPS 2026 papers test their claims: {N} experiments, each with a design pattern,
+> claim type, stated controls, variables, baselines, datasets, the stated result, and a domain-free design template
+> with the result that would falsify the claim. Use it to plan rigorous experiments for a claim.
+
+Repo (preferred; SKILL.md and search scripts): https://github.com/pengzhangzhi/ExperimentAtlas
+Index (all experiments, JSON array): https://pengzhangzhi.github.io/ExperimentAtlas/index.json
+One paper's experiments: https://pengzhangzhi.github.io/ExperimentAtlas/p/<paper id>.json
+Taxonomy: https://pengzhangzhi.github.io/ExperimentAtlas/taxonomy.json
+
+## Workflow
+1. Write the user's claim as one sentence, its claim type, and the result that would falsify it.
+2. Filter index.json by claim_type and pattern; prefer entries whose "controls" include matched compute/tuning, seeds or significance.
+3. Fetch p/<paper id>.json for 5-10 papers and read the experiments in full.
+4. Write a plan: per experiment the design, what is held fixed, baselines, metrics, seeds, expected result and falsifier.
+5. Check rigour: matched budgets, ablations with random controls, held-out test data, enough seeds, validated metrics.
