@@ -39,7 +39,17 @@ The agent then:
 
 It aims to test your claim, not to find experiments that flatter it.
 
-<!-- EXAMPLE -->
+## Example: an experimental plan for one claim
+
+A recorded Claude Code run. The draft is a made-up test paper (the same one used in the [Fig1 Atlas example](https://github.com/pengzhangzhi/Fig1-Atlas#example-a-draft-becomes-a-figure-in-two-messages)), so its numbers are not real results.
+
+**You give it** [the draft](examples/remask/draft.md) and the claim: a training-free sampler beats the baseline at the same number of network evaluations.
+
+**You get back** in about two and a half minutes [an ordered experimental plan](examples/remask/experiment_plan.md). It starts with what to fix before running anything:
+
+> The headline risk is the 42.1 baseline: that is unusually low for OpenWebText MDLM at 64 steps. Published runs with FP64 sampling report about 100+ ... FP32 sampling noise is known to lower entropy, and generative perplexity with it, so re-run both arms in FP64 first.
+
+Then seven experiments, each with a design borrowed from an accepted paper (a matched-NFE frontier against the strongest samplers; the selection rule against random re-masking at the same budget, borrowed from size-matched random controls; an attribution of the gain to early-committed tokens; planted errors to test whether re-masks find them), the baselines a reviewer will ask for, what is held fixed, seeds and statistics, and the result that would refute the claim. For example: if random re-masking reaches 80% of the gain, the effect is resampling noise, not self-correction. The agent also says where the atlas has no close example and the design is its own.
 
 ## Design patterns
 

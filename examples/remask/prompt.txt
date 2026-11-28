@@ -1,0 +1,6 @@
+I need experiments that would convince a reviewer of my claim.
+My claim and setting: draft.md (ReMask: training-free re-masking for masked diffusion LMs, same number of network evaluations as the baseline)
+
+Use ExperimentAtlas: clone https://github.com/pengzhangzhi/ExperimentAtlas and follow its SKILL.md.
+Find accepted papers that tested the same kind of claim, then give me a concrete experimental plan: designs, baselines,
+controls, metrics, and the result that would prove me wrong.
