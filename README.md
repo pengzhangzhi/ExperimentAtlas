@@ -39,17 +39,24 @@ The agent then:
 
 It aims to test your claim, not to find experiments that flatter it.
 
-## Example: an experimental plan for one claim
+## Example: a claim to an experimental plan
 
-A recorded Claude Code run. The draft is a made-up test paper (the same one used in the [Fig1 Atlas example](https://github.com/pengzhangzhi/Fig1-Atlas#example-a-draft-becomes-a-figure-in-two-messages)), so its numbers are not real results.
+**You give it** a rough draft,
+```
+# Remask, Don't Regret: Self-Correcting Masked Diffusion Language Models
 
-**You give it** [the draft](examples/remask/draft.md) and the claim: a training-free sampler beats the baseline at the same number of network evaluations.
+## Abstract
+Masked diffusion language models (MDLMs) generate text by iteratively unmasking tokens, but once a token is
+unmasked it is frozen: early mistakes can never be revised and they compound as later tokens condition on them...
+```
 
-**You get back** in about two and a half minutes [an ordered experimental plan](examples/remask/experiment_plan.md). It starts with what to fix before running anything:
+**The agent comes back** with [an experimental plan](examples/remask/experiment_plan.md): seven experiments ordered by how much each would change a reviewer's mind, each with its design, baselines, controls, seeds and falsifier. For example:
 
-> The headline risk is the 42.1 baseline: that is unusually low for OpenWebText MDLM at 64 steps. Published runs with FP64 sampling report about 100+ ... FP32 sampling noise is known to lower entropy, and generative perplexity with it, so re-run both arms in FP64 first.
+> **E2. Selection rule vs random re-masking.** Same schedule and compute for every arm. **Falsifier:** random reaches 80% of the ReMask gain. If so, the effect is resampling noise, not self-correction.
 
-Then seven experiments, each with a design borrowed from an accepted paper (a matched-NFE frontier against the strongest samplers; the selection rule against random re-masking at the same budget, borrowed from size-matched random controls; an attribution of the gain to early-committed tokens; planted errors to test whether re-masks find them), the baselines a reviewer will ask for, what is held fixed, seeds and statistics, and the result that would refute the claim. For example: if random re-masking reaches 80% of the gain, the effect is resampling noise, not self-correction. The agent also says where the atlas has no close example and the design is its own.
+It also flags what to fix before running anything (here: the baseline perplexity looks too low, so rerun both arms with FP64 sampling).
+
+This is a made-up test paper, the same one as in the [Fig1 Atlas example](https://github.com/pengzhangzhi/Fig1-Atlas#example-a-draft-to-a-figure), so its numbers are not real results.
 
 ## Design patterns
 
